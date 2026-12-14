@@ -1,0 +1,33 @@
+@nsobid-23F5E6C535C45844A242B4F0BB62BD2D
+
+# Demon Slayer -Kimetsu no Yaiba- The Hinokami Chronicles 2 v2.01 [0100AD80208A8000] - 60 FPS Mod
+# Compatible with Ryubing, Eden, Citron, Sudachi, and Atmosphere (IPSwitch)
+
+@flag print_values
+@flag offset_shift 0x100
+
+@enabled
+// 1. Unlock NVN PresentInterval (r.VSync = 0 -> bypasses SyncInterval=2 30FPS lock)
+01DC27B0 F5031F2A
+// 2. Disable UE5 bUseFixedFrameRate (clear bit 6 of [GEngine+0xB1C] each frame)
+04220608 08791912
+0422060C 68722C39
+04220610 0840201E
+04220614 1F2003D5
+// 3. Force UEngine::GetMaxTickRate & UEngine::GetMaxFPS -> 60.0f (t.MaxFPS = 60)
+0422D1F0 004EA852
+0422D1F4 0000271E
+0422D1F8 C0035FD6
+0422D40C 004EA852
+0422D410 0000271E
+0422D414 C0035FD6
+// 4. Scale gravity physics relative to FApp::DeltaTime (prevents 2x gravity speed at 60 FPS)
+0580AFB0 28740290
+0580AFB4 002944FD
+0580AFB8 0040621E
+0580AFBC 01D0271E
+0580AFC0 0808211E
+0580AFC4 28000014
+05C6371C C408231E
+05C6375C C408231E
+@stop
